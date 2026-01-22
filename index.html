@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFinish | Heavy Duty Web Dev</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Syne"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        'brut-yellow': '#EBFF00',
+                        'brut-purple': '#A855F7',
+                        'brut-green': '#00FF94',
+                        'brut-pink': '#FF0099',
+                        'brut-black': '#121212',
+                        'paper': '#F3F3F3',
+                    },
+                    boxShadow: {
+                        'hard': '6px 6px 0px 0px #000000',
+                        'hard-hover': '10px 10px 0px 0px #000000',
+                        'hard-reverse': '-6px 6px 0px 0px #000000',
+                    },
+                    animation: {
+                        'marquee': 'marquee 10s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hide scrollbar for clean look */
+        body::-webkit-scrollbar { width: 0; }
+        
+        /* The Layout Frame */
+        .global-frame {
+            border: 4px solid black;
+            height: 100vh;
+            overflow-y: scroll;
+            position: relative;
+        }
+        
+        /* Custom Text Stroke */
+        .text-stroke {
+            -webkit-text-stroke: 2px black;
+            color: transparent;
+        }
+        .text-stroke-white {
+            -webkit-text-stroke: 2px white;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-brut-black p-0 md:p-4 h-screen w-screen overflow-hidden selection:bg-brut-green selection:text-black">
+
+    <div class="global-frame bg-paper shadow-[0_0_0_4px_#000] md:rounded-lg">
+        
+        <nav class="sticky top-0 z-50 bg-paper border-b-4 border-black px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-brut-black rounded-full animate-pulse"></div>
+                <span class="font-sans font-bold text-2xl tracking-tighter uppercase">DevFinish</span>
+            </div>
+            
+            <div class="hidden md:flex gap-6 font-mono text-sm font-bold uppercase tracking-widest">
+                <a href="#manifesto" class="hover:bg-brut-yellow px-2 transition-colors">Manifesto</a>
+                <a href="#services" class="hover:bg-brut-pink px-2 transition-colors">Services</a>
+                <a href="#stack" class="hover:bg-brut-green px-2 transition-colors">Stack</a>
+            </div>
+
+            <a href="#contact" class="bg-brut-black text-white px-6 py-2 font-mono font-bold text-sm border-2 border-transparent hover:bg-white hover:text-black hover:border-black hover:shadow-hard transition-all">
+                Start_Project
+            </a>
+        </nav>
+
+        <header class="grid grid-cols-1 lg:grid-cols-12 min-h-[85vh] border-b-4 border-black">
+            <div class="lg:col-span-8 bg-brut-yellow p-8 lg:p-16 flex flex-col justify-center border-b-4 lg:border-b-0 lg:border-r-4 border-black relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-brut-pink rounded-full border-4 border-black mix-blend-multiply opacity-80"></div>
+                
+                <h1 class="font-sans font-extrabold text-6xl md:text-8xl lg:text-9xl leading-[0.9] uppercase relative z-10">
+                    We Finish<br>
+                    <span class="text-stroke">Unfinished</span><br>
+                    Business.
+                </h1>
+                <p class="font-mono font-bold text-lg md:text-xl mt-8 max-w-xl border-l-4 border-black pl-6">
+                    We take your abandoned frontend code, build the backend infrastructure, and deploy it. No questions asked.
+                </p>
+            </div>
+
+            <div class="lg:col-span-4 grid grid-rows-2">
+                <div class="bg-white p-8 border-b-4 border-black flex flex-col justify-center items-center hover:bg-brut-green transition-colors cursor-crosshair">
+                    <span class="font-sans font-black text-8xl">98%</span>
+                    <span class="font-mono font-bold uppercase tracking-widest mt-2">Recovery Rate</span>
+                </div>
+                <div class="bg-brut-black text-white p-8 flex flex-col justify-center items-center text-center relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-brut-purple translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <h3 class="font-sans font-bold text-3xl relative z-10 mb-4">Have a Repo?</h3>
+                    <a href="#contact" class="relative z-10 font-mono text-sm underline decoration-2 decoration-brut-green underline-offset-4 hover:bg-brut-green hover:text-black hover:no-underline px-2 transition-all">
+                        SEND IT TO US ->
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="bg-brut-pink border-b-4 border-black py-3 overflow-hidden whitespace-nowrap">
+            <div class="animate-marquee inline-block font-mono font-bold text-lg text-black uppercase">
+                Auth • Database • API • Stripe • Deployment • Security • Auth • Database • API • Stripe • Deployment • Security • Auth • Database • API • Stripe • Deployment • Security •
+            </div>
+        </div>
+
+        <section id="services" class="relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <div class="hidden lg:block lg:col-span-4 bg-white border-r-4 border-black p-12 sticky top-0 h-screen flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-sans font-black text-6xl uppercase mb-6">The<br>Fix<br>List.</h2>
+                        <p class="font-mono text-sm leading-relaxed">
+                            You built the pretty part. We build the engine. Scroll to see what we install into your codebase.
+                        </p>
+                    </div>
+                    <div class="w-16 h-16 border-4 border-black rounded-full flex items-center justify-center animate-bounce">
+                        <i class="fas fa-arrow-down text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 bg-paper">
+                    <div class="min-h-[60vh] border-b-4 border-black p-8 md:p-16 flex flex-col justify-center hover:bg-brut-green/20 transition-colors">
+                        <span class="font-mono font-bold text-6xl opacity-20 mb-4">01</span>
+                        <h3 class="font-sans font-black text-4xl md:text-5xl uppercase mb-6">Authentication <br> & User Systems</h3>
+                        <p class="font-mono text-lg max-w-md mb-8">
+                            We delete your placeholder login button and replace it with secure JWT sessions, OAuth (Google/GitHub), and encrypted password hashing.
+                        </p>
+                        <ul class="font-mono font-bold text-sm space-y-2">
+                            <li>[x] Role Based Access</li>
+                            <li>[x] Forgot Password Flows</li>
+                            <li>[x] Secure Cookies</li>
+                        </ul>
+                    </div>
+
+                    <div class="min-h-[60vh] border-b-4 border-black p-8 md:p-16 flex flex-col justify-center hover:bg-brut-yellow/20 transition-colors">
+                        <span class="font-mono font-bold text-6xl opacity-20 mb-4">02</span>
+                        <h3 class="font-sans font-black text-4xl md:text-5xl uppercase mb-6">Database <br> Architecture</h3>
+                        <p class="font-mono text-lg max-w-md mb-8">
+                            We spin up a production Postgres or Mongo database. We write the schemas, relationships, and indexing so your app doesn't crash at 100 users.
+                        </p>
+                        <ul class="font-mono font-bold text-sm space-y-2">
+                            <li>[x] Schema Design</li>
+                            <li>[x] Automated Backups</li>
+                            <li>[x] Migration Scripts</li>
+                        </ul>
+                    </div>
+
+                    <div class="min-h-[60vh] p-8 md:p-16 flex flex-col justify-center hover:bg-brut-purple/20 transition-colors">
+                        <span class="font-mono font-bold text-6xl opacity-20 mb-4">03</span>
+                        <h3 class="font-sans font-black text-4xl md:text-5xl uppercase mb-6">API & Payment <br> Integration</h3>
+                        <p class="font-mono text-lg max-w-md mb-8">
+                            We connect the wires. Stripe for money. SendGrid for emails. Twilio for SMS. We handle the webhooks and error states.
+                        </p>
+                        <ul class="font-mono font-bold text-sm space-y-2">
+                            <li>[x] Stripe Checkout</li>
+                            <li>[x] Webhook Listeners</li>
+                            <li>[x] Third-party Sync</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stack" class="bg-brut-black text-white p-6 md:p-12 border-t-4 border-black">
+            <h2 class="font-sans font-black text-5xl md:text-7xl mb-12 text-center text-stroke-white">OUR WEAPONS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-auto md:h-[600px]">
+                
+                <div class="md:col-span-2 md:row-span-2 bg-brut-green text-black border-4 border-white shadow-[8px_8px_0px_0px_#fff] p-8 flex flex-col justify-between group hover:-translate-y-1 transition-transform">
+                    <i class="fab fa-node text-8xl group-hover:rotate-12 transition-transform"></i>
+                    <div>
+                        <h3 class="font-sans font-bold text-4xl mb-2">Node & Next.js</h3>
+                        <p class="font-mono text-sm font-bold">The backbone of modern web apps. Fast, scalable, server-side rendered.</p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-brut-purple border-4 border-white shadow-[8px_8px_0px_0px_#fff] p-8 flex items-center justify-between hover:-translate-y-1 transition-transform">
+                    <div>
+                        <h3 class="font-sans font-bold text-3xl">PostgreSQL</h3>
+                        <p class="font-mono text-xs mt-2">Structured. Relational. Bulletproof.</p>
+                    </div>
+                    <i class="fas fa-database text-6xl opacity-50"></i>
+                </div>
+
+                <div class="bg-brut-yellow text-black border-4 border-white shadow-[8px_8px_0px_0px_#fff] p-6 flex flex-col justify-center items-center hover:-translate-y-1 transition-transform">
+                    <i class="fab fa-aws text-5xl mb-2"></i>
+                    <span class="font-mono font-bold">AWS</span>
+                </div>
+
+                <div class="bg-brut-pink text-black border-4 border-white shadow-[8px_8px_0px_0px_#fff] p-6 flex flex-col justify-center items-center hover:-translate-y-1 transition-transform">
+                    <i class="fab fa-stripe text-5xl mb-2"></i>
+                    <span class="font-mono font-bold">Stripe</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="bg-white border-t-4 border-black grid grid-cols-1 lg:grid-cols-2">
+            
+            <div class="p-12 lg:p-24 border-b-4 lg:border-b-0 lg:border-r-4 border-black bg-paper">
+                <h2 class="font-sans font-black text-6xl md:text-8xl leading-none mb-8">
+                    LET'S<br>SHIP<br>IT.
+                </h2>
+                <div class="space-y-4">
+                    <p class="font-mono font-bold flex items-center gap-3">
+                        <span class="w-4 h-4 bg-brut-green border-2 border-black"></span> 
+                        Available for Feb 2026
+                    </p>
+                    <p class="font-mono font-bold flex items-center gap-3">
+                        <span class="w-4 h-4 bg-brut-yellow border-2 border-black"></span> 
+                        Fixed Price Guarantee
+                    </p>
+                </div>
+                
+                <div class="mt-12 pt-12 border-t-4 border-black">
+                    <p class="font-mono text-xs text-gray-500 uppercase">Contact Info</p>
+                    <a href="mailto:hello@devfinish.com" class="font-sans font-bold text-2xl hover:text-brut-purple transition-colors">hello@devfinish.com</a>
+                </div>
+            </div>
+
+            <div class="p-12 lg:p-24 bg-brut-yellow">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block font-mono font-bold text-sm mb-2 uppercase">Your Name</label>
+                        <input type="text" class="w-full bg-white border-4 border-black p-4 font-mono font-bold focus:outline-none focus:shadow-hard transition-all" placeholder="JOHN DOE">
+                    </div>
+                    <div>
+                        <label class="block font-mono font-bold text-sm mb-2 uppercase">GitHub Repo Link</label>
+                        <input type="text" class="w-full bg-white border-4 border-black p-4 font-mono font-bold focus:outline-none focus:shadow-hard transition-all" placeholder="GITHUB.COM/YOURPROJECT">
+                    </div>
+                    <div>
+                        <label class="block font-mono font-bold text-sm mb-2 uppercase">What's Missing?</label>
+                        <textarea rows="4" class="w-full bg-white border-4 border-black p-4 font-mono font-bold focus:outline-none focus:shadow-hard transition-all" placeholder="I NEED A DATABASE AND LOGIN..."></textarea>
+                    </div>
+                    <button class="w-full bg-black text-white font-sans font-black text-2xl uppercase py-6 border-4 border-transparent hover:bg-white hover:text-black hover:border-black hover:shadow-hard transition-all">
+                        Initiate Takeover
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
